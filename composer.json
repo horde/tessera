@@ -1,7 +1,6 @@
 {
-    "minimum-stability": "dev",
     "name": "horde/tessera",
-    "description": "Two factor authentication Horde",
+    "description": "Two Factor Authentication Module",
     "type": "horde-application",
     "homepage": "https://www.horde.org/apps/tessera",
     "license": "GPL-2.0-only",
@@ -12,16 +11,21 @@
             "role": "lead"
         }
     ],
-    "time": "2026-02-25",
+    "keywords": [
+        "hotp",
+        "totp",
+        "twofactor"
+    ],
+    "time": "2026-12-19",
     "repositories": [],
     "require": {
-        "horde/horde-installer-plugin": "dev-FRAMEWORK_6_0 || ^3 || ^2",
+        "horde/horde-installer-plugin": "^3 || ^2",
         "php": "^8.2",
-        "horde/horde": "^6 || dev-FRAMEWORK_6_0",
-        "horde/core": "^3 || dev-FRAMEWORK_6_0",
-        "horde/db": "^3 || dev-FRAMEWORK_6_0",
-        "horde/otp": "^1 || dev-FRAMEWORK_6_0",
-        "horde/barcode": "^1 || dev-FRAMEWORK_6_0",
+        "horde/horde": "^6",
+        "horde/core": "^3",
+        "horde/db": "^3",
+        "horde/otp": "^1",
+        "horde/barcode": "^1",
         "ext-gettext": "*"
     },
     "require-dev": {},
@@ -29,12 +33,20 @@
     "autoload": {
         "psr-0": {
             "Tessera": "lib/"
+        },
+        "psr-4": {
+            "Horde\\Tessera\\": "src/"
         }
     },
     "autoload-dev": {},
     "config": {
         "allow-plugins": {
             "horde/horde-installer-plugin": true
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-FRAMEWORK_6_1": "1.x-dev"
         }
     }
 }
